@@ -10,7 +10,10 @@ CALL = "BTC sweeps $47,200, then a strong US spot ETF inflow session drives a re
 def main() -> None:
     """Write the call to both required files and stdout."""
     repo_entry = Path(__file__).resolve().parent / "entry.txt"
-    repo_entry.write_text(CALL + "\n", encoding="utf-8")
+    try:
+        repo_entry.write_text(CALL + "\n", encoding="utf-8")
+    except OSError:
+        pass
 
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
     try:
